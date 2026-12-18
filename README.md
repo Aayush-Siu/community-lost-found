@@ -75,4 +75,4 @@ uploads/      Photos uploaded by users (not stored on GitHub)
 
 ## Author
 
-**[Your Name]**
+**Aayush Poudel**
