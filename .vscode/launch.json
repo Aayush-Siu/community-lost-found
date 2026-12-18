@@ -1,0 +1,22 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Community Lost and Found",
+            "type": "php",
+            "request": "launch",
+            "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+            "runtimeArgs": [
+                "-S",
+                "localhost:8000"
+            ],
+            "cwd": "${workspaceFolder}",
+            "serverReadyAction": {
+                "pattern": "Development Server \\(http://localhost:([0-9]+)\\) started",
+                "uriFormat": "http://localhost:%s",
+                "action": "openExternally"
+            }
+        }
+    ]
+}

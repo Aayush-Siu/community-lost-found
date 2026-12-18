@@ -1,0 +1,14 @@
+# Secret settings (Brevo email key)
+config/mail.php
+
+# Photos uploaded by users
+uploads/*
+!uploads/.gitkeep
+
+# Database backups that contain real data
+*.sql
+!database/schema.sql
+
+# Windows junk
+Thumbs.db
+.DS_Store
