@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 
@@ -191,7 +191,7 @@ $isAdmin = $isLoggedIn && (($_SESSION["role"] ?? "") === "admin");
                 >
                 <div style="text-align: right;">
                     <a href="forgot-password.php" id="forgotLink"
-                       style="font-size: 14px; font-weight: 600; color: var(--blue);">
+                       style="font-size: 14px; font-weight: 600; color: var(--emerald);">
                         Forgot password?
                     </a>
                 </div>
@@ -216,7 +216,7 @@ $isAdmin = $isLoggedIn && (($_SESSION["role"] ?? "") === "admin");
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="container">
-        <p class="copyright">© 2026 Community Lost &amp; Found. All rights reserved.</p>
+        <p class="copyright">Â© 2026 Community Lost &amp; Found. All rights reserved.</p>
     </div>
 </footer>
 

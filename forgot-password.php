@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 
@@ -17,7 +17,7 @@ if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-// Shows an email like p••••@gmail.com
+// Shows an email like pâ€¢â€¢â€¢â€¢@gmail.com
 function maskEmail(string $email): string
 {
     $parts = explode("@", $email, 2);
@@ -25,7 +25,7 @@ function maskEmail(string $email): string
     $domain = $parts[1] ?? "";
 
     $first = mb_substr($name, 0, 1);
-    $dots = str_repeat("•", max(2, min(6, mb_strlen($name) - 1)));
+    $dots = str_repeat("â€¢", max(2, min(6, mb_strlen($name) - 1)));
 
     return $first . $dots . "@" . $domain;
 }
@@ -96,14 +96,14 @@ function sendResetLink(mysqli $conn, string $email): string
     $link = $scheme . "://" . $host . $folder . "/reset-password.php?token=" . $resetToken;
 
     $html =
-        '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1D1D1F;">' .
+        '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #163A2E;">' .
         '<h2>Reset your password</h2>' .
         '<p>Hi ' . htmlspecialchars($user["full_name"]) . ',</p>' .
         '<p>We received a request to reset your Community Lost &amp; Found password. ' .
         'Click the button below to choose a new one. The link works for 1 hour and can be used only once.</p>' .
-        '<p style="margin: 28px 0;"><a href="' . $link . '" style="background: #0B3A66; color: #ffffff; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: bold;">Reset password</a></p>' .
+        '<p style="margin: 28px 0;"><a href="' . $link . '" style="background: #0F5C45; color: #ffffff; padding: 14px 28px; border-radius: 9999px; text-decoration: none; font-weight: bold;">Reset password</a></p>' .
         '<p>If the button does not work, copy this link into your browser:<br>' . $link . '</p>' .
-        '<p style="color: #6E6E73; font-size: 13px;">If you did not ask for this, you can ignore this email. Your password will not change.</p>' .
+        '<p style="color: #5F6F67; font-size: 13px;">If you did not ask for this, you can ignore this email. Your password will not change.</p>' .
         '</div>';
 
     [$sent, $reason] = sendMail(
@@ -410,7 +410,7 @@ $maskedTarget = ($targetEmail !== "") ? maskEmail($targetEmail) : "";
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="container">
-        <p class="copyright">© 2026 Community Lost &amp; Found. All rights reserved.</p>
+        <p class="copyright">Â© 2026 Community Lost &amp; Found. All rights reserved.</p>
     </div>
 </footer>
 

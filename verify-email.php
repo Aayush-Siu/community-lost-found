@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 
@@ -23,7 +23,7 @@ if ($pendingId <= 0) {
     exit();
 }
 
-// Shows an email like j••••@gmail.com
+// Shows an email like jâ€¢â€¢â€¢â€¢@gmail.com
 function maskEmail(string $email): string
 {
     $parts = explode("@", $email, 2);
@@ -31,7 +31,7 @@ function maskEmail(string $email): string
     $domain = $parts[1] ?? "";
 
     $first = mb_substr($name, 0, 1);
-    $dots = str_repeat("•", max(2, min(6, mb_strlen($name) - 1)));
+    $dots = str_repeat("â€¢", max(2, min(6, mb_strlen($name) - 1)));
 
     return $first . $dots . "@" . $domain;
 }
@@ -226,13 +226,13 @@ if (!$expired && $_SERVER["REQUEST_METHOD"] === "POST") {
         } else {
 
             $html =
-                '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1D1D1F;">' .
+                '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #163A2E;">' .
                 '<h2>Verify your email</h2>' .
                 '<p>Hi ' . htmlspecialchars($pending["full_name"]) . ',</p>' .
                 '<p>Use this code to finish creating your Community Lost &amp; Found account:</p>' .
-                '<p style="margin: 28px 0; font-size: 36px; font-weight: bold; letter-spacing: 10px; color: #0B3A66;">' . $otp . '</p>' .
+                '<p style="margin: 28px 0; font-size: 36px; font-weight: bold; letter-spacing: 10px; color: #0F5C45;">' . $otp . '</p>' .
                 '<p>The code works for 10 minutes.</p>' .
-                '<p style="color: #6E6E73; font-size: 13px;">If you did not try to register, you can ignore this email.</p>' .
+                '<p style="color: #5F6F67; font-size: 13px;">If you did not try to register, you can ignore this email.</p>' .
                 '</div>';
 
             [$sent, $reason] = sendMail(
@@ -450,7 +450,7 @@ $isAdmin = $isLoggedIn && (($_SESSION["role"] ?? "") === "admin");
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="container">
-        <p class="copyright">© 2026 Community Lost &amp; Found. All rights reserved.</p>
+        <p class="copyright">Â© 2026 Community Lost &amp; Found. All rights reserved.</p>
     </div>
 </footer>
 
