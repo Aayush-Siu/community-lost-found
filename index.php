@@ -40,7 +40,7 @@ $isAdmin = $isLoggedIn && (($_SESSION["role"] ?? "") === "admin");
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="hero-page">
 
 <!-- NAVIGATION BAR -->
 <header class="sn" id="siteNav">
@@ -114,37 +114,38 @@ $isAdmin = $isLoggedIn && (($_SESSION["role"] ?? "") === "admin");
 
     <!-- HERO SECTION -->
     <section class="hero">
+        <div class="hero-overlay" aria-hidden="true"></div>
         <div class="container hero-inner">
 
-            <span class="eyebrow">Your community helping each other</span>
+            <p class="hero-kicker">A community that looks out for each other</p>
 
-            <h1 class="display">
-                Lost something?
-                <span class="display-muted">Found something?</span>
+            <h1 class="hero-title">
+                <span class="hero-title-line">Lost something?</span>
+                <span class="hero-title-line hero-title-line-soft">Found something?</span>
             </h1>
 
-            <p class="lead">
+            <p class="hero-subtitle">
                 Every lost item has a story. Let's bring your belongings
                 back home with the power of community.
             </p>
 
             <div class="hero-actions">
                 <a href="report-lost.php" class="btn btn-primary btn-lg">Report a lost item</a>
-                <a href="report-found.php" class="btn btn-dark btn-lg">Report a found item</a>
+                <a href="report-found.php" class="btn btn-outline-light btn-lg">Report a found item</a>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
-                <div class="hero-pill hero-pill-one">
-                    <span>🎒</span>
-                    <div>
+            <div class="hero-cards" aria-label="Examples of community reports">
+                <div class="hero-float-card">
+                    <span class="hero-float-icon">🎒</span>
+                    <div class="hero-float-body">
                         <strong>Lost backpack</strong>
                         <small>Looking for its owner</small>
                     </div>
                 </div>
 
-                <div class="hero-pill hero-pill-two">
-                    <span>💳</span>
-                    <div>
+                <div class="hero-float-card">
+                    <span class="hero-float-icon">💳</span>
+                    <div class="hero-float-body">
                         <strong>Found wallet</strong>
                         <small>Ready to be returned</small>
                     </div>
