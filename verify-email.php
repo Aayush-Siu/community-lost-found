@@ -23,17 +23,21 @@ if ($pendingId <= 0) {
     exit();
 }
 
-// Shows an email like jâ€¢â€¢â€¢â€¢@gmail.com
+// Shows an email like abc....@gmail.com (first 3 letters, then dots)
 function maskEmail(string $email): string
 {
     $parts = explode("@", $email, 2);
     $name = $parts[0];
     $domain = $parts[1] ?? "";
 
-    $first = mb_substr($name, 0, 1);
-    $dots = str_repeat("â€¢", max(2, min(6, mb_strlen($name) - 1)));
+    $length = mb_strlen($name);
 
-    return $first . $dots . "@" . $domain;
+    // Show up to 3 letters (fewer for very short names), always hide the rest
+    $visible = min(3, max(1, $length - 1));
+    $shown = mb_substr($name, 0, $visible);
+
+    // "\u{2022}" is the dot character, written so the file never breaks
+    return $shown . str_repeat("\u{2022}", 4) . "@" . $domain;
 }
 
 // Loads the waiting registration from the database
@@ -450,7 +454,7 @@ $isAdmin = $isLoggedIn && (($_SESSION["role"] ?? "") === "admin");
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="container">
-        <p class="copyright">Â© 2026 Community Lost &amp; Found. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 Community Lost &amp; Found. All rights reserved.</p>
     </div>
 </footer>
 
